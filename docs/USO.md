@@ -37,6 +37,10 @@ Selecciona un archivo en el Explorador o en el Escritorio y aprieta el atajo. La
 - Elige un archivo o usa uno reciente de Descargas, Escritorio o Capturas.
 - Para video y audio, la primera vez descarga **ffmpeg** (unos 100 MB) a `%LOCALAPPDATA%\kyzWheel.Data`.
 - **Quitar fondo** descarga un modelo pequeño la primera vez.
+- **Editar** (en Herramientas, con una imagen): flecha, rectángulo, lápiz, texto, censurar (pixelar), recortar (libre, 1:1, 16:9, 4:3), girar y espejo. Ctrl+Z deshace, Ctrl+rueda hace zoom y «Guardar copia» deja el original intacto.
+- **Imágenes:** PNG, JPEG, WEBP, HEIC, AVIF, GIF, TIFF, BMP, JPEG XL, ICO (con todos los tamaños de icono), PDF y Word. Lee también PSD, TGA, SVG, JXL, DDS y JP2. Herramientas: comprimir, quitar GPS, quitar o poner fondo, girar, espejo, blanco y negro y mitad de tamaño.
+- **Video y audio:** MP4, MOV, MKV, AVI, WEBM, GIF, MP3, WAV, M4A, FLAC, OGG y OPUS. Lee también 3GP, TS, MTS, MPG, VOB, OGV, AIFF, AMR, AC3, MKA y CAF. Herramientas: comprimir, 720p, girar, silenciar, nivelar volumen y sacar la portada de un video.
+- **Documentos:** texto o Markdown a PDF o Word, Word a texto, CSV a Excel, Excel a CSV, y para PDF: comprimir, dividir, unir, girar, OCR, a imágenes y a Word.
 
 **Portapapeles**
 - Lo último que copiaste, para pegarlo otra vez.
@@ -61,6 +65,10 @@ Selecciona un archivo en el Explorador o en el Escritorio y aprieta el atajo. La
 ## Avisos
 
 - Los avisos de WhatsApp y correo salen arriba al centro. Se cambian de lugar en Ajustes → Notificaciones.
+- En Ajustes → Transparencia mueves qué tan transparente se ve todo (rueda, paneles, avisos y ventanas).
+- Con la rueda del mouse giras la selección de una sección en una. En Ajustes → Movimiento de la rueda activas «Girar por saltitos» para que, aunque muevas rápido el mouse, avance de una en una.
+- Las ventanitas (Gmail, WhatsApp, chats…) se arrastran desde su título y se agrandan desde las orillas. Cada una recuerda su tamaño y lugar. Mientras una está abierta, la rueda se oscurece y no responde; un clic en ella o Esc la cierra.
+- Todo lo que cambies en Ajustes se guarda solo, no hay botón de guardar.
 - **Tocar** el aviso abre el chat o el correo.
 - El botón **↩** te deja contestar un WhatsApp sin abrir nada.
 - Si un juego está en pantalla completa exclusiva, los avisos se guardan y al salir te llega un resumen: «Mientras jugabas: 3 WhatsApp · 1 correo».

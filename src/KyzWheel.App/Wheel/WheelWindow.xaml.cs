@@ -72,7 +72,25 @@ public sealed partial class WheelWindow : Window
 
     public nint GetWindowHandleSafe() => this.GetWindowHandle();
     public WheelMode Mode => _mode;
-    public bool Docked { get; set; }
+    private bool _docked;
+
+    public bool Docked
+    {
+        get => _docked;
+        set
+        {
+            if (_docked == value) return;
+            _docked = value;
+            if (value) SetHover(-1);
+            Stage.Opacity = value ? 0.4 : 1;
+        }
+    }
+
+    public event Action? DockedClick;
+
+    public bool Steps { get; set; }
+
+    private long _lastStep;
     public event Action? LostFocus;
     public int RadiusPx => (int)Math.Round(DiscR * (_scale <= 0 ? 1 : _scale));
     public void ReleaseCursor() => Unlock();
@@ -101,6 +119,12 @@ public sealed partial class WheelWindow : Window
         Root.PointerPressed += (_, e) =>
         {
             var props = e.GetCurrentPoint(Root).Properties;
+            if (Docked)
+            {
+                e.Handled = true;
+                DockedClick?.Invoke();
+                return;
+            }
             if (props.IsMiddleButtonPressed)
             {
                 e.Handled = true;
@@ -122,6 +146,16 @@ public sealed partial class WheelWindow : Window
         _lockTimer.Interval = TimeSpan.FromMilliseconds(200);
         _lockTimer.Tick += (_, _) => { if (_locked && _shown) ApplyLock(); };
         Root.PointerExited += (_, _) => { if (!_locked) SetHover(-1); };
+        Root.PointerWheelChanged += (_, e) =>
+        {
+            if (_editing || Docked || _slices.Count == 0) return;
+            e.Handled = true;
+            var d = e.GetCurrentPoint(Root).Properties.MouseWheelDelta;
+            if (d == 0) return;
+            var dir = d < 0 ? 1 : -1;
+            SetHover(_hover < 0 ? 0 : ((_hover + dir) % _slices.Count + _slices.Count) % _slices.Count);
+            _lastStep = Environment.TickCount64;
+        };
         Root.KeyDown += OnKeyDown;
         Root.DragEnter += OnDragEnter;
         Root.DragOver += OnDragOver;
@@ -721,9 +755,12 @@ public sealed partial class WheelWindow : Window
 
     private void OnPointerMoved(object sender, PointerRoutedEventArgs e)
     {
+        if (Docked) return;
         if (!_locked)
         {
-            SetHover(HitTest(e.GetCurrentPoint(Stage).Position));
+            var t = HitTest(e.GetCurrentPoint(Stage).Position);
+            if (t < 0 && Steps && _hover >= 0) return;
+            StepTo(t);
             return;
         }
         var (x, y) = User32.CursorPosition();
@@ -740,11 +777,27 @@ public sealed partial class WheelWindow : Window
             _sy *= StickR / m;
             m = StickR;
         }
-        if (m >= StickDead && _slices.Count > 0) SetHover(WheelGeometry.SliceAtAngle(_sx, _sy, _slices.Count, 0));
+        if (m >= StickDead && _slices.Count > 0) StepTo(WheelGeometry.SliceAtAngle(_sx, _sy, _slices.Count, 0));
+    }
+
+    private void StepTo(int target)
+    {
+        if (!Steps || target < 0 || _hover < 0 || target == _hover || _slices.Count < 3)
+        {
+            SetHover(target);
+            return;
+        }
+        var now = Environment.TickCount64;
+        if (now - _lastStep < 110) return;
+        _lastStep = now;
+        var n = _slices.Count;
+        var fwd = ((target - _hover) % n + n) % n;
+        SetHover(((_hover + (fwd <= n / 2 ? 1 : -1)) % n + n) % n);
     }
 
     private void OnPointerReleased(object sender, PointerRoutedEventArgs e)
     {
+        if (Docked) return;
         var kind = e.GetCurrentPoint(Stage).Properties.PointerUpdateKind;
         if (kind is Microsoft.UI.Input.PointerUpdateKind.RightButtonReleased or Microsoft.UI.Input.PointerUpdateKind.MiddleButtonReleased) return;
         var idx = _locked ? _hover : HitTest(e.GetCurrentPoint(Stage).Position);
@@ -795,6 +848,12 @@ public sealed partial class WheelWindow : Window
 
     private void OnKeyDown(object sender, KeyRoutedEventArgs e)
     {
+        if (Docked)
+        {
+            if (e.Key == Windows.System.VirtualKey.Escape) DockedClick?.Invoke();
+            e.Handled = true;
+            return;
+        }
         switch (e.Key)
         {
             case Windows.System.VirtualKey.Escape when _editing:
