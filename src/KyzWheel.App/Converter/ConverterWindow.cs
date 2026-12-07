@@ -57,7 +57,7 @@ public sealed class ConverterWindow : GlassWindow
         buttons.Children.Add(pick);
         buttons.Children.Add(paste);
         buttons.Children.Add(clear);
-        var stack = new StackPanel { Spacing = 14, Padding = new Thickness(24, 44, 24, 24) };
+        var stack = new StackPanel { Spacing = 14, Padding = new Thickness(24, 10, 24, 24) };
         stack.Children.Add(Heading("Convertidor"));
         stack.Children.Add(Muted("Convierte varios archivos a la vez. Todo pasa en tu PC, nada se sube."));
         stack.Children.Add(drop);
