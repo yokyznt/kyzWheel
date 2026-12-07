@@ -49,7 +49,7 @@ public sealed class ImageEditorWindow : GlassWindow
         _image = (MagickImage)all[0].Clone();
         _image.AutoOrient();
 
-        var root = new Grid { Padding = new Thickness(16, 40, 16, 16), RowSpacing = 10 };
+        var root = new Grid { Padding = new Thickness(16, 6, 16, 16), RowSpacing = 10 };
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
