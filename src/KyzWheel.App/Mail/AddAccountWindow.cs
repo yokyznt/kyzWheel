@@ -58,7 +58,7 @@ public sealed class AddAccountWindow : GlassWindow
         buttons.Children.Add(_save);
         buttons.Children.Add(_ring);
 
-        var root = new StackPanel { Spacing = 14, Padding = new Thickness(26, 42, 26, 24) };
+        var root = new StackPanel { Spacing = 14, Padding = new Thickness(26, 8, 26, 24) };
         var s = root;
         s.Children.Add(Ui.Label("Agregar cuenta", 21, bold: true));
         _google = GoogleButton(() => _ = GoogleAsync(secrets, existing));

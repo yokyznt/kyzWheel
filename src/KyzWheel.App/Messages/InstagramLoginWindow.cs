@@ -13,7 +13,7 @@ public sealed class InstagramLoginWindow : GlassWindow
 
     public InstagramLoginWindow() : base("Entrar a Instagram", 480, 720)
     {
-        var g = new Grid { Margin = new Microsoft.UI.Xaml.Thickness(0, 32, 0, 0) };
+        var g = new Grid();
         g.Children.Add(_web);
         Surface.Children.Add(g);
         _ = InitAsync();

@@ -55,7 +55,7 @@ public sealed class ComposeWindow : GlassWindow
         }
         AddFiles(files);
 
-        var root = new Grid { Padding = new Thickness(24, 40, 24, 20), RowSpacing = 12, AllowDrop = true };
+        var root = new Grid { Padding = new Thickness(24, 6, 24, 20), RowSpacing = 12, AllowDrop = true };
         for (var i = 0; i < 6; i++) root.RowDefinitions.Add(new RowDefinition { Height = i == 4 ? new GridLength(1, GridUnitType.Star) : GridLength.Auto });
         root.DragOver += (_, e) => e.AcceptedOperation = e.DataView.Contains(StandardDataFormats.StorageItems) ? DataPackageOperation.Copy : DataPackageOperation.None;
         root.Drop += async (_, e) =>

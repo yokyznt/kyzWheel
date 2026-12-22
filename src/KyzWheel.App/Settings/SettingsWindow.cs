@@ -200,7 +200,7 @@ public sealed class SettingsWindow : GlassWindow
         _browse.Click += async (_, _) => await BrowseAsync();
 
 
-        var root = new StackPanel { Spacing = 16, Padding = new Thickness(24, 44, 24, 24) };
+        var root = new StackPanel { Spacing = 16, Padding = new Thickness(24, 10, 24, 24) };
         root.Children.Add(Heading("Ajustes"));
         _transparency.Value = _base.TransparencyOrDefault;
         _transparency.ValueChanged += (_, e) => KyzWheel.App.Shell.Theme.SetTransparency((int)e.NewValue);

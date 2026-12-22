@@ -26,7 +26,7 @@ public sealed class MailReaderWindow : GlassWindow
         _mail = mail;
         _note = Ui.Label("", 12, Ui.Tertiary);
         var color = service.AccountOf(mail.Account)?.ColorHex ?? "#FF8A3D";
-        var root = new Grid { Padding = new Thickness(24, 40, 24, 20), RowSpacing = 14 };
+        var root = new Grid { Padding = new Thickness(24, 6, 24, 20), RowSpacing = 14 };
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
